@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Results {{ question.question_text }}</title>
+</head>
+<body>
+
+    <h1>{{ question.question_text }}</h1>
+
+    <h2>Results</h2>
+
+    {% if total_votes > 0 %}
+
+        {% for choice in choices %}
+
+            {% widthratio choice.votes total_votes 100 as percentage %}
+
+            <p>
+                <strong>{{ choice.choice_text }}</strong>
+
+                - {{ choice.votes }} vote{{ choice.votes|pluralize }}
+
+                - {{ percentage }}%
+            </p>
+
+            <div style="
+                background-color: #ddd;
+                width: 200px;
+                height: 15px;
+            ">
+                <div style="
+                    background-color: #4CAF50;
+                    width: {{ percentage }}%;
+                    height: 15px;
+                "></div>
+            </div>
+
+        {% endfor %}
+
+        <p>
+            <strong>Total votes: {{ total_votes }}</strong>
+        </p>
+
+    {% else %}
+
+        <p>No votes yet.</p>
+
+    {% endif %}
+
+    <p>
+        <a href="{% url 'detail' question.id %}">
+            Vote again
+        </a>
+    </p>
+
+    <p>
+        <a href="{% url 'home' %}">
+            Back to polls
+        </a>
+    </p>
+
+</body>
+</html>

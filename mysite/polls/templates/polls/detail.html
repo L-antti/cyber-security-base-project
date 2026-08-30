@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ question.question_text }}</title>
+</head>
+<body>
+
+    <h1>{{ question.question_text }}</h1>
+
+    <form action="{% url 'vote' question.id %}" method="post">
+        {% csrf_token %}
+
+        {% for choice in question.choice_set.all %}
+            <div>
+                <input
+                    type="radio"
+                    name="choice"
+                    value="{{ choice.id }}"
+                    id="choice{{ choice.id }}"
+                    required
+                >
+
+                <label for="choice{{ choice.id }}">
+                    {{ choice.choice_text }}
+                </label>
+            </div>
+        {% endfor %}
+
+        <br>
+
+        <button type="submit">Vote</button>
+    </form>
+
+    <p>
+        <a href="{% url 'results' question.id %}">
+            View Results
+        </a>
+    </p>
+
+    <p>
+        <a href="{% url 'home' %}">
+            Back to polls
+        </a>
+    </p>
+
+</body>
+</html>
